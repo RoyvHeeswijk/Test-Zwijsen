@@ -40,9 +40,10 @@ export function parseExerciseText(rawText: string): ParsedExercisesResult {
 
   const pushCurrent = () => {
     if (!current) return;
-    current.content = current.content.trim();
-    if (current.content.length >= 8) {
-      exercises.push(current);
+    const active = current as ParsedExercise;
+    active.content = active.content.trim();
+    if (active.content.length >= 8) {
+      exercises.push(active);
     }
     current = null;
   };
@@ -130,11 +131,12 @@ export function parseExerciseText(rawText: string): ParsedExercisesResult {
       continue;
     }
 
-    if (letterHeader && current) {
+    if (letterHeader && current !== null) {
       const letter = letterHeader[1].toLowerCase();
       const trailingText = letterHeader[2] ?? "";
-      current.content += `\n${letter}) ${trailingText}`;
-      current.endLine = index + 1;
+      const active = current as ParsedExercise;
+      active.content += `\n${letter}) ${trailingText}`;
+      active.endLine = index + 1;
       continue;
     }
 
@@ -181,8 +183,9 @@ export function parseExerciseText(rawText: string): ParsedExercisesResult {
       continue;
     }
 
-    current.content += `\n${line}`;
-    current.endLine = index + 1;
+    const active = current as ParsedExercise;
+    active.content += `\n${line}`;
+    active.endLine = index + 1;
   }
 
   pushCurrent();

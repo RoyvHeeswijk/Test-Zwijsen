@@ -1,5 +1,7 @@
 "use client";
 
+import GeneratedExercisePlayer from "@/components/GeneratedExercisePlayer";
+import type { GeneratedInteractiveExercise } from "@/lib/generatedExercise";
 import type { ExtractionResult, ParseEngine, ParsedExercise } from "@/lib/types";
 
 interface ExtractionResultProps {
@@ -7,9 +9,9 @@ interface ExtractionResultProps {
   parsedExercises: ParsedExercise[];
   parseEngine: ParseEngine;
   onGenerateExercise: () => void;
-  generatedExercise: string | null;
+  generatedExercise: GeneratedInteractiveExercise | null;
   generationModel: string | null;
-  generationProvider: "openai" | "groq" | null;
+  generationProvider: "pollinations" | "local" | null;
   generationError: string | null;
   isGeneratingExercise: boolean;
 }
@@ -167,7 +169,7 @@ export default function ExtractionResultView({
 
       {(generationError || generatedExercise) && (
         <div className="pt-2 space-y-2">
-          <h4 className="text-sm font-semibold text-slate-800">Nieuwe opdracht (AI)</h4>
+          <h4 className="text-sm font-semibold text-slate-800">Nieuwe interactieve opdracht</h4>
 
           {generationError && (
             <p className="soft-panel text-sm text-red-700 rounded-xl p-3">
@@ -175,21 +177,13 @@ export default function ExtractionResultView({
             </p>
           )}
 
-          {generatedExercise && (
-            <div className="soft-panel rounded-2xl p-4">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs text-slate-500">
-                  Gegenereerd met{" "}
-                  {generationProvider
-                    ? `${generationProvider.toUpperCase()} - ${generationModel ?? "AI-model"}`
-                    : generationModel ?? "AI-model"}
-                </span>
-              </div>
-              <pre className="text-sm text-slate-800 whitespace-pre-wrap leading-relaxed font-sans">
-                {generatedExercise}
-              </pre>
-            </div>
-          )}
+          {generatedExercise ? (
+            <GeneratedExercisePlayer
+              exercise={generatedExercise}
+              provider={generationProvider}
+              model={generationModel}
+            />
+          ) : null}
         </div>
       )}
     </div>

@@ -30,11 +30,7 @@ export interface ParseApiResponse extends ParsedExercisesResult {
   warning?: string;
 }
 
-export interface GenerateExerciseApiResponse {
-  generatedExercise: string;
-  model: string;
-  provider: "openai" | "groq";
-}
+export type { GenerateExerciseApiResponse } from "@/lib/generatedExercise";
 
 export type ProcessingStatus = "idle" | "processing" | "success" | "error";
 
